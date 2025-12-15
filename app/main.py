@@ -1,9 +1,11 @@
 class Animal:
     alive = []
-    def __init__(self, name: str):
+
+    def __init__(self, name, health = 100):
         self.name = name
-        self.healthy = 100
+        self.health = health
         self._hidden = False
+        Animal.alive.append(self)
 
     @property
     def hidden(self):
@@ -19,10 +21,10 @@ class Animal:
         if self in Animal.alive:
             Animal.alive.remove(self)
 
-    def update_healthy(self, amount):
-        self.healthy += amount
-        if self.healthy < 0:
-            self.healthy = 0
+    def update_health(self, amount):
+        self.health += amount
+        if self.health <= 0:
+            self.health = 0
             self._die()
 
 class Herbivore(Animal):
@@ -31,5 +33,7 @@ class Herbivore(Animal):
 
 class Carnivore(Animal):
     def bite(self, other):
-        if isinstance(other, Herbivore) and not other._hidden:
-            other.update_healthy(-50)
+        if isinstance(other, Herbivore) and not other.hidden:
+            other.update_health(-50)
+        elif isinstance(other, Carnivore):
+            pass

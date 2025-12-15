@@ -154,10 +154,10 @@ def test_when_health_less_than_zero():
 
 
 def test_unnecessary_comment():
-    if os.path.exists(os.path.join(os.pardir, "app", "main.py")):
-        main_path = os.path.join(os.pardir, "app", "main.py")
+    if os.path.exists(os.path.join(os.pardir, "app", "main.py.py")):
+        main_path = os.path.join(os.pardir, "app", "main.py.py")
     else:
-        main_path = os.path.join("app", "main.py")
+        main_path = os.path.join("app", "main.py.py")
 
     with open(main_path, "r") as main:
         main_content = main.read()

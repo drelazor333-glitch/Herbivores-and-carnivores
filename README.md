@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Herbivores and carnivores
 
 Read [the guideline](https://github.com/mate-academy/py-task-guideline/blob/main/README.md) before starting.
@@ -59,3 +60,6 @@ print(Animal.alive)
 Hint: Use magic method.
 
 ### Note: Check your code using this [checklist](checklist.md) before pushing your solution.
+=======
+# Herbivores-and-carnivores
+>>>>>>> fa30124964e2db4524d4a9188ab0abbd203cf2d4
